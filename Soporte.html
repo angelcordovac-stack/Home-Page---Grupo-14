@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Gestión Soft Corporation</title>
+    <link rel="stylesheet" href="Soporte.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="container nav-content">
+            <div class="logo">SOFT <span>CORPORATION</span></div>
+            <div class="menu-items">
+                <button onclick="showScreen('registro')">Registrar Incidencia</button>
+                <button onclick="showScreen('asignacion')">Panel de Asignación</button>
+                <button onclick="showScreen('diccionario')">Diccionario Técnico</button>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero-section">
+        <div class="container">
+            <h1>Soporte y Sistemas</h1>
+            <p>Gestión integral de activos tecnológicos y atención al usuario.</p>
+        </div>
+    </header>
+
+    <main class="container">
+        
+        <section id="screen-registro" class="screen active">
+            <div class="card main-card">
+                <div class="card-header">
+                    <h2>Nuevo Ticket de Soporte</h2>
+                    <p>Complete los datos para iniciar el proceso de atención.</p>
+                </div>
+                <form id="form-soporte" class="styled-form">
+                    <div class="form-grid">
+                        <div class="field">
+                            <label>Código de Activo (Equipo):</label>
+                            <input type="text" id="cod-equipo" placeholder="Ej: SRV-LIM-001">
+                        </div>
+                        <div class="field">
+                            <label>Registrado por:</label>
+                            <input type="text" id="registrador" placeholder="Nombre del personal">
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label>Usuario Responsable del Equipo:</label>
+                        <input type="text" id="nom-usuario" placeholder="Nombre completo del colaborador">
+                    </div>
+                    <div class="field">
+                        <label>Descripción de la Falla:</label>
+                        <textarea id="problema" rows="4" placeholder="Detalle el problema reportado por email o teléfono..."></textarea>
+                    </div>
+                    <button type="button" class="btn-primary" onclick="showScreen('asignacion')">
+                        Siguiente: Verificar Disponibilidad
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <section id="screen-asignacion" class="screen">
+            <div class="card main-card">
+                <div class="card-header">
+                    <h2>Asignación de Responsables</h2>
+                    <p>Verificación de carga laboral y disponibilidad de técnicos.</p>
+                </div>
+                <div class="table-container">
+                    <table class="hard-table">
+                        <thead>
+                            <tr>
+                                <th>Especialista</th>
+                                <th>Carga Actual</th>
+                                <th>Disponibilidad</th>
+                                <th>Acción</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Ing. Carlos Mendoza</td>
+                                <td>2 / 5 atendidos</td>
+                                <td><span class="status-pill ok">Disponible</span></td>
+                                <td><button class="btn-action" onclick="openModal('Carlos Mendoza')">Asignar Ticket</button></td>
+                            </tr>
+                            <tr>
+                                <td>Téc. Ana Lucía Ríos</td>
+                                <td>5 / 5 atendidos</td>
+                                <td><span class="status-pill full">Saturado</span></td>
+                                <td><button class="btn-disabled" disabled>En Límite</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section id="screen-diccionario" class="screen">
+            <div class="card main-card">
+                <div class="card-header">
+                    <h2>Diccionario de Fallas</h2>
+                    <p>Consulta de soluciones estandarizadas para el área técnica.</p>
+                </div>
+                <div class="falla-list">
+                    <div class="falla-card">
+                        <h3>Error de Red: No se conecta al Servidor</h3>
+                        <p><strong>Solución:</strong> Verificar DHCP y tarjeta de red. Si persiste, solicitar switch a Logística.</p>
+                        <span class="tag">Redes</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <div id="modal-confirmacion" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">Confirmar Operación</div>
+            <p>Se procederá a asignar la incidencia al técnico <br><strong id="nombre-tecnico-modal"></strong></p>
+            <div class="modal-footer">
+                <button class="btn-confirm" onclick="confirmarAsignacion()">Confirmar</button>
+                <button class="btn-cancel" onclick="closeModal()">Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="Soporte.js"></script>
+</body>
+</html>
